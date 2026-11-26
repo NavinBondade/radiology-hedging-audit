@@ -6,7 +6,7 @@
 
 ## **Abstract**
 
-Radiologists express doubt in words such as "likely", "possible" and "cannot exclude". We audit how well those words track what happens later. We use 227,106 MIMIC-III chest radiology reports. We compare each hedge state with an ICD-9 outcome on the same admission, test how a fine-tuned Bio_ClinicalBERT responds to controlled hedge edits, and ask what a conformal deferral rule does when it ignores hedging. Under our main lexicon, hedges are ordered as expected (plainly stated > probable > possible > negated) for all four findings, although the position of the probable class depends on the lexicon, and they are weak signals: "possible effusion" is confirmed in 5.8% of admissions against 13.3% for a plain statement. Net of a neutral-word control, the model's score changes by only 12–43% of the change the data imply, and among hedge cues it reacts most to "cannot exclude", the weakest cue. A global conformal threshold clears 8–14% of confirmed findings in reports that do not mention the finding, against 0.5–2.6% for plainly stated findings, and hedge-level thresholds restore about 5% in most cells. The possible-class result is consistent with MIMIC-IV for three of four findings on each outcome. Our hedge lexicon and outcome proxy have not been validated by clinicians.
+Radiologists express doubt in words such as "likely", "possible" and "cannot exclude". We audit how well those words track what happens later. Using 227,106 MIMIC-III chest radiology reports, we compare each hedge state with an ICD-9 outcome on the same admission, test how a fine-tuned Bio_ClinicalBERT responds to controlled hedge edits, and ask what a conformal deferral rule (a threshold calibrated to bound the miss rate) does when it ignores hedging. Under our main lexicon, hedges are ordered as expected (plainly stated > probable > possible > negated) for all four findings, though the probable class moves under a stricter lexicon. They are also weak signals: "possible effusion" is confirmed in 5.8% of admissions against 13.3% for a plain statement. Net of a neutral-word control, the model's score changes by only 12–43% of the change the data imply, and among hedge cues it reacts most to "cannot exclude", the weakest cue. A global conformal threshold clears 8–14% of confirmed findings in reports that do not mention the finding, against 0.5–2.6% for plainly stated findings, and hedge-level thresholds bring the miss rate back to about 5% in most cells. The possible-class result is consistent with MIMIC-IV for three of four findings on each outcome. Our hedge lexicon and outcome proxy have not been validated by clinicians.
 
 <div align="center">
 
@@ -14,8 +14,8 @@ Radiologists express doubt in words such as "likely", "possible" and "cannot exc
 |---|---|
 | Do hedges mean what they say? | Ordered as expected (lexicon v1), but weak: possible effusion 5.8% confirmed against 13.3% for a plain statement; possible pneumonia 20.2% against 24.7% |
 | Which cue is weakest? | "Cannot exclude": confirmed 0.58 times as often as a plain statement, and negated in the next report 1.50 times as often |
-| Does the model know? | Seed-mean AUROC gain over TF-IDF is 0.003–0.027, and net of a control its edit response is 12–43% of what the data imply |
-| Can hedge-aware training fix that? | It raises response to inserted hedges but changes nothing on natural reports |
+| Does the model know? | Seed-mean AUROC gain (the probability that a confirmed case outranks an unconfirmed one) over TF-IDF is 0.003–0.027, and net of a control its edit response is 12–43% of what the data imply |
+| Can hedge-aware training fix that? | It raises response to inserted hedges but leaves natural-report AUROC and calibration unchanged within seed variation |
 | Is a global deferral threshold safe? | Not for reports that do not mention the finding: 8–14% of confirmed cases missed against a 5% target (up to 17.8% for negated effusion) |
 | Does it replicate? | The possible-class lowering is consistent in MIMIC-IV for three of four findings on each outcome; the probable-class results are mixed |
 
@@ -55,11 +55,11 @@ The reports are patient text. They stayed on the local machine, and nothing in t
 
 **Conformal deferral.** For each finding, a split-conformal threshold on the model score clears the finding in a report when the score falls below the threshold. The threshold is set so that about 5% of confirmed findings are cleared (α = 0.05), and clearing a confirmed finding counts as a **miss**. Efficiency is the share of unconfirmed findings that are cleared. We compare one global threshold with hedge-level thresholds, a separate threshold for each hedge state (Mondrian conformal). Cells with fewer than 40 confirmed cases in the calibration half fall back to the global threshold.
 
-**Hedge-aware augmentation.** In 30% of training reports we insert a hedge before every mention of a plainly stated finding and shrink that finding's training target by the ratio of hedged to affirmed confirmation in the training folds (0.53–0.84, listed in `docs/PROJECT_SUMMARY.md`). A second version, held-out-cue augmentation, trains on only "possible", "may represent", "probable" and "suggestive of", so that "cannot exclude", "questionable", "likely" and "suspected" test transfer to unseen cues.
+**Hedge-aware augmentation.** In 30% of training reports we insert a hedge before every mention of a plainly stated finding and shrink that finding's training target by the ratio of hedged to affirmed confirmation in the training folds (0.53–0.84, listed in [`RadiologyHedging/docs/PROJECT_SUMMARY.md`](RadiologyHedging/docs/PROJECT_SUMMARY.md)). A second version, held-out-cue augmentation, trains on only "possible", "may represent", "probable" and "suggestive of", so that "cannot exclude", "questionable", "likely" and "suspected" test transfer to unseen cues.
 
 ## **4. Evaluation Design**
 
-Splits are by patient: a hash of the subject identifier puts folds 0 to 5 in training, 6 and 7 in calibration and 8 and 9 in testing. MIMIC-III dates are shifted, so there is no temporal split. One random chest report per admission is used for calibration and testing. Confidence intervals are 95% intervals, and conformal results pool the calibration and test admissions and use 200 random patient-level half-and-half splits. Two independently trained model sets were used, each with three seeds. Set A (`finetune_reports.py`) feeds Table 3 and the conformal analysis in Section 9. Set B (`finetune_v2.py`) is a retrained baseline together with the augmented models, and feeds the calibration within hedge states, the probes and Section 8. Language-model results are means over the three seeds. AUROC is the probability that a randomly chosen confirmed case scores higher than a randomly chosen unconfirmed one. Odds ratios are adjusted for age, sex and radiograph view, with patient-clustered standard errors. Kappa is chance-corrected agreement.
+Splits are by patient: a hash of the subject identifier puts folds 0 to 5 in training, 6 and 7 in calibration and 8 and 9 in testing. MIMIC-III dates are shifted, so there is no temporal split. One random chest report per admission is used for calibration and testing. Intervals are 95% confidence intervals, and conformal results pool the calibration and test admissions and use 200 random patient-level half-and-half splits. Two independently trained model sets were used, each with three seeds. Set A (`finetune_reports.py`) feeds Table 3 and the conformal analysis in Section 9. Set B (`finetune_v2.py`) is a retrained baseline together with the augmented models, and feeds the calibration within hedge states, the probes and Section 8. Language-model results are means over the three seeds. AUROC is the probability that a randomly chosen confirmed case scores higher than a randomly chosen unconfirmed one. Odds ratios are adjusted for age, sex and radiograph view, with patient-clustered standard errors. Kappa is chance-corrected agreement.
 
 ## **5. Do Hedges Mean What They Say?**
 
@@ -80,7 +80,7 @@ Splits are by patient: a hash of the subject identifier puts folds 0 to 5 in tra
 
 </div>
 
-<p align="center"><b>Table 1.</b> <i>Confirmation rate (ICD-9 code on the same admission) by assertion state, lexicon v1. For pneumothorax the hedged cells are small (117 and 393 admissions) and their intervals overlap the affirmed rate.</i></p>
+<p align="center"><b>Table 1.</b> <i>Confirmation rate (ICD-9 code on the same admission) by assertion state, lexicon v1. For pneumothorax the hedged cells are small (117 and 393 admissions) and the probable interval overlaps the affirmed rate.</i></p>
 
 The order affirmed > probable > possible > negated holds for four of four findings under lexicon v1 (Section 6 shows how this changes under v2). Hedged findings are confirmed less often than plain ones, and the possible class is the lowest of the hedged states. The probable class sits close to a plain statement for pneumonia (0.232 against 0.247, with overlapping intervals) and for pneumothorax.
 
@@ -94,14 +94,14 @@ Hedged edema confirmation rises from 8% under 40 to 50% at 80+, but this mirrors
 
 | Cue | Confirmation, relative to a plain statement | Negated in the next report, relative to a plain statement |
 |---|---|---|
-| Cannot exclude / not excluded | 0.58 (0.42–0.74) | 1.50 (1.22–1.79) |
-| Probable | 0.73 (0.59–0.87) | 0.85 (0.69–1.00) |
-| Possible | 0.73 (0.55–0.92) | 1.38 (1.13–1.62) |
-| May / might / could | 0.74 (0.66–0.82) | 1.37 (1.24–1.51) |
-| Suggestive | 0.76 (0.64–0.88) | 1.31 (1.11–1.52) |
-| Likely | 0.87 (0.76–0.98) | 0.87 (0.74–1.00) |
-| Consistent with | 0.89 (0.79–1.00) | 0.75 (0.64–0.87) |
-| Concerning for | 1.57 (1.17–1.97) | 0.83 (0.52–1.13) |
+| Cannot exclude / not excluded | 0.58 [0.42, 0.74] | 1.50 [1.22, 1.79] |
+| Probable | 0.73 [0.59, 0.87] | 0.85 [0.69, 1.00] |
+| Possible | 0.73 [0.55, 0.92] | 1.38 [1.13, 1.62] |
+| May / might / could | 0.74 [0.66, 0.82] | 1.37 [1.24, 1.51] |
+| Suggestive | 0.76 [0.64, 0.88] | 1.31 [1.11, 1.52] |
+| Likely | 0.87 [0.76, 0.98] | 0.87 [0.74, 1.00] |
+| Consistent with | 0.89 [0.79, 1.00] | 0.75 [0.64, 0.87] |
+| Concerning for | 1.57 [1.17, 1.97] | 0.83 [0.52, 1.13] |
 
 </div>
 
@@ -125,7 +125,7 @@ Three checks test the lexicon from outside, and none is clinician validation.
 - **BioScope** (biomedical literature with human-annotated cues). "May", "suggest", "might", "likely" and "possible" are speculation cues with precision of about 0.9–1.0, but "consistent with" scores 0.02, "differential" 0.00 and "?" 0.00. The radiology portion of BioScope is masked, so this is not radiology validation.
 - **medSpaCy ConText** on 8,000 radiology sentences, in three classes (negated, plain, uncertain): overall agreement is 0.74 for v1 and 0.79 for v2 (kappa 0.52 and 0.58). Negation agrees well (93–94% of our negated sentences). Our uncertain class is broader than ConText's: ConText calls 71–78% of our uncertain sentences plain. Where v1 and v2 differ, medSpaCy sides with v2 78% of the time against 19% for v1.
 
-Two local checks with a 3B language model were unusable as validation, since each labelled one class with a strong bias in the opposite direction. We report them in `results/` as an unresolved negative. Hand-labelling about 100 corpus sentences, or clinician annotation, is the first thing to do next.
+Two local checks with a 3B language model were unusable as validation, since each labelled one class with a strong bias in the opposite direction. We report them in [`RadiologyHedging/results/`](RadiologyHedging/results/) as an unresolved negative. Hand-labelling about 100 corpus sentences, or clinician annotation, is the first thing to do next.
 
 ## **7. Does the Model Know?**
 
@@ -150,7 +150,7 @@ The model discriminates slightly better than TF-IDF but responds weakly to hedge
 
 <p align="center"><b>Figure 4.</b> <i>Mean change in the model's logit when a cue is inserted before every mention of an affirmed finding (baseline model, three seeds). The dashed line is the change the data imply for affirmed to possible, bars are raw values (not net of the control), and "visible" is the neutral control.</i></p>
 
-**The model reacts weakly to hedge wording.** For the possible class, the data imply a logit change of −0.21 for pneumonia, −0.75 for effusion, −1.16 for pneumothorax and −0.51 for edema. The baseline model (set B) moves by −0.08, −0.06, −0.25 and −0.13 (raw; −0.09, −0.10, −0.22 and −0.06 net of the neutral word "visible"), which is 12–43% of the data-implied change. "Probable", "likely" and "suspected" are close to ignored (changes of −0.09 to +0.06). "Cannot exclude" moves the score by −0.21 to −0.69, about as much as negation does (−0.18 to −0.60). This is the direction the data suggest, since "cannot exclude" is also the weakest cue in Table 2. The expected order negated ≤ possible ≤ original holds in 68–88% of reports. The word "right" is not a neutral control, because it adds localisation information (+0.12 to +0.27), and "visible" is the usable control. A hedge-removal probe could not be interpreted, since removing cues also deletes neighbouring words, and we do not use it for any claim.
+**The model reacts weakly to hedge wording.** For the possible class, the data imply a logit change of −0.21 for pneumonia, −0.75 for effusion, −1.16 for pneumothorax and −0.51 for edema. The baseline model (set B) moves by −0.08, −0.06, −0.25 and −0.13 (raw; −0.09, −0.10, −0.22 and −0.06 net of the neutral word "visible"), which is 12–43% of the data-implied change. "Probable", "likely" and "suspected" are close to ignored (changes of −0.09 to +0.06). "Cannot exclude" moves the score by −0.21 to −0.69 (raw), about as much as negation does (−0.18 to −0.60). This is the direction the data suggest, since "cannot exclude" is also the weakest cue in Table 2. The expected order negated ≤ possible ≤ original holds in 68–88% of reports. The word "right" is not a neutral control, because it adds localisation information (+0.12 to +0.27), and "visible" is the usable control. A hedge-removal probe could not be interpreted, since removing cues also deletes neighbouring words, and we do not use it for any claim.
 
 ## **8. Hedge-Aware Augmentation**
 
@@ -189,9 +189,9 @@ A second model trained only on "possible", "may represent", "probable" and "sugg
   <img src="RadiologyHedging/figures/fig2_conformal.png" alt="Figure 6: conformal miss rates by hedge state" width="760">
 </p>
 
-<p align="center"><b>Figure 6.</b> <i>Miss rate among confirmed cases by hedge state under a global and a hedge-level threshold at the 5% target. Bars are means over three seeds, whiskers the standard deviation across 200 splits, and hatching marks cells with fewer than 80 confirmed cases pooled, which often fall back to the global threshold. Numbers in brackets are confirmed cases.</i></p>
+<p align="center"><b>Figure 6.</b> <i>Miss rate among confirmed cases by hedge state under a global and a hedge-level threshold at the 5% target. Bars are means over three seeds, whiskers the standard deviation across 200 splits, and hatching marks cells with fewer than 80 confirmed cases pooled (about 40 per calibration half), which often fall back to the global threshold. Numbers in brackets are confirmed cases.</i></p>
 
-With one global threshold, 8–14% of confirmed findings are missed in reports that do not mention them (pneumonia 9.1%, effusion 8.1%, pneumothorax 13.6%, edema 9.3%). The rate reaches 17.8% for negated effusion, against 0.5–2.6% for plainly stated findings. These high rates are largely mechanical, because confirmed cases in silent or negated reports get low scores whatever the model does, and some are ICD noise. Hedge-level thresholds restore about 5% in most cells, at an efficiency cost of 1.1–6.3 points of unconfirmed findings cleared. They also raise the miss rate for plainly stated findings from near zero to about 5%, so protection moves from loose groups to tight ones and is not created. Where a cell holds too few confirmed cases, the repair does not apply and the gap stays (pneumothorax absent 13.5%, effusion negated 16.9%). Hedged effusion and pneumothorax cells hold few confirmed cases (37 to 44 and 0 to 4) and should not be interpreted. The same pattern holds when thresholds come from calibration folds only and the miss rate is measured once on the test folds, and when states come from lexicon v2.
+With one global threshold, 8–14% of confirmed findings are missed in reports that do not mention them (pneumonia 9.1%, effusion 8.1%, pneumothorax 13.6%, edema 9.3%). The rate reaches 17.8% for negated effusion, against 0.5–2.6% for plainly stated findings. These high rates are largely mechanical, because confirmed cases in silent or negated reports get low scores whatever the model does, and some are ICD noise. Hedge-level thresholds bring the miss rate back to about 5% in most cells, at an efficiency cost of 1.1–6.3 points of unconfirmed findings cleared. They also raise the miss rate for plainly stated findings from near zero to about 5%, so the repair redistributes protection from well-covered groups to poorly covered ones and does not add any. Where a cell holds too few confirmed cases, the repair does not apply and the gap stays (pneumothorax absent 13.5%, effusion negated 16.9%). Hedged effusion and pneumothorax cells hold few confirmed cases (37 to 44 and 0 to 4) and should not be interpreted. The same pattern holds when thresholds come from calibration folds only and the miss rate is measured once on the test folds, and when states come from lexicon v2.
 
 ## **10. Replication in MIMIC-IV**
 
@@ -222,7 +222,7 @@ In MIMIC-IV the possible-class effect points the same way as in MIMIC-III for pn
 
 Hedges carry information, in the order a reader would expect, but less of it than the wording suggests. A plainly stated pneumonia is confirmed about a quarter of the time and a possible one about a fifth, so the distance between "is" and "possibly is" is small against this outcome. The cue "cannot exclude" is the clearest case: it is negated in the next report 1.5 times as often as a plain statement, is confirmed a little over half as often, and is the cue the model treats most like negation.
 
-The fine-tuned model sits between the data and the words. It discriminates a little better than TF-IDF, it follows the strongest cue in roughly the right direction, and it largely ignores "probable", "likely" and "suspected". Training with inserted hedges changes how it responds to edits but not what it predicts on real reports, so, in this experiment, training on inserted words did not change how the model reads natural reports.
+The fine-tuned model sits between the data and the words. It discriminates a little better than TF-IDF, it follows the strongest cue in roughly the right direction, and it largely ignores "probable", "likely" and "suspected". Training with inserted hedges changes how the model responds to edits but not what it predicts on natural reports.
 
 For deferral, a single threshold hides who is under-protected. Reports that are silent about a finding, or negate it, hold confirmed cases that the model scores low, and hedge-level thresholds shift protection towards them, at a cost of 1.1–6.3 points of efficiency and at the expense of plainly stated findings. Hedged cells are too small to settle most questions about hedged reports. Who should carry the remaining risk is not a modelling question.
 
@@ -254,7 +254,7 @@ Not new: conformal risk control, Mondrian groups, negation and hedge detection (
 **External validity**
 
 - One hospital system, MIMIC-III (2001–2012), with a patient-level random split and no temporal validation. The MIMIC-IV replication uses an unvalidated ICD-10 mapping.
-- Hedged pneumothorax cells are small (16 to 56 test reports), and the 40-case fallback cutoff is arbitrary.
+- Hedged pneumothorax cells are small (117 and 393 admissions overall, 16 to 56 in the test folds), and the 40-case fallback cutoff is arbitrary.
 
 ## **14. Ethics and Data Use**
 
