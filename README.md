@@ -2,7 +2,7 @@
   <img src="RadiologyHedging/figures/banner.png" alt="Hedge phrases fading from certain on the left to doubtful on the right" width="100%">
 </p>
 
-# **What Do Radiologists' Hedges Mean, and Do Clinical Language Models Know?**
+# **Reading Between the Hedges: Calibrating Uncertainty Language in Chest Radiology Reports**
 
 ## **Abstract**
 
@@ -329,7 +329,7 @@ Fine-tuning needs a GPU and takes about 40 minutes per seed. Run one heavy GPU j
 ```
 @misc{bondade2026hedging,
   author       = {Bondade, Navin},
-  title        = {What Do Radiologists' Hedges Mean, and Do Clinical Language Models Know?},
+  title        = {Reading Between the Hedges: Calibrating Uncertainty Language in Chest Radiology Reports},
   year         = {2026},
   howpublished = {GitHub repository},
   url          = {https://github.com/NavinBondade/radiology-hedging-audit}

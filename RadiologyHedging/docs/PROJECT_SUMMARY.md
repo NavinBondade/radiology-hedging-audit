@@ -1,4 +1,4 @@
-# What do radiologists' hedges mean, and do clinical language models know? Calibrating verbal uncertainty in chest reports
+# Reading Between the Hedges: Calibrating Uncertainty Language in Chest Radiology Reports
 (Status: complete as a replicated pilot, 2026-11-20; two rounds of review applied, open items in section 5, item 9. MIMIC-III with a MIMIC-IV-Note replication; no clinician review. Patient text stays local and is not part of this repository.)
 
 ## 1. Question
