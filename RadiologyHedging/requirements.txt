@@ -1,0 +1,11 @@
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+statsmodels
+matplotlib
+torch
+transformers
+pytest
+# medspacy  # only for scripts/ms_label.py, in its own environment

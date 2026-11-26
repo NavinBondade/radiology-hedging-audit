@@ -1,0 +1,26 @@
+Agreement of the lexicons with medSpaCy ConText on 8000 finding sentences (3 classes: negated / plain / uncertain; medSpaCy 'hypothetical' reported separately).
+medSpaCy label counts: {'plain': 5748, 'negated': 1654, 'uncertain': 585, 'hypothetical': 13}
+
+lexicon v1 vs medSpaCy (excluding hypothetical): agreement 0.735, kappa 0.521, n=7987
+medSpaCy   negated  plain  uncertain
+lexicon                             
+negated       1462    101         12
+plain          137   3984        152
+uncertain       55   1663        421
+   class negated   lexicon->medSpaCy agreement (precision-like) 0.928; medSpaCy->lexicon (recall-like) 0.884
+   class uncertain lexicon->medSpaCy agreement (precision-like) 0.197; medSpaCy->lexicon (recall-like) 0.720
+   class plain     lexicon->medSpaCy agreement (precision-like) 0.932; medSpaCy->lexicon (recall-like) 0.693
+
+lexicon v2 vs medSpaCy (excluding hypothetical): agreement 0.794, kappa 0.584, n=7987
+medSpaCy   negated  plain  uncertain
+lexicon                             
+negated       1352     79          3
+plain          247   4597        190
+uncertain       55   1072        392
+   class negated   lexicon->medSpaCy agreement (precision-like) 0.943; medSpaCy->lexicon (recall-like) 0.817
+   class uncertain lexicon->medSpaCy agreement (precision-like) 0.258; medSpaCy->lexicon (recall-like) 0.670
+   class plain     lexicon->medSpaCy agreement (precision-like) 0.913; medSpaCy->lexicon (recall-like) 0.800
+
+medSpaCy 'hypothetical' sentences: 13; lexicon v1 calls them {'plain': 9, 'uncertain': 4}; v2 {'plain': 11, 'uncertain': 2}
+
+Where v1 and v2 differ (797 sentences): medSpaCy agrees with v1 0.187, with v2 0.784, with neither 0.042 (n=795)

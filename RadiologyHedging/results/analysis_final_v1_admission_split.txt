@@ -1,0 +1,45 @@
+seeds: [0, 1, 2]
+
+=== A. Discrimination (AUROC for ICD-confirmed finding on test admissions); LMs mean+-sd over seeds ===
+pneumonia     demographics only: 0.569  hedge-state lexicon + demographics: 0.707  TF-IDF LR (n-grams): 0.776  | LMs: 0.796 +- 0.002
+effusion      demographics only: 0.579  hedge-state lexicon + demographics: 0.751  TF-IDF LR (n-grams): 0.792  | LMs: 0.799 +- 0.004
+pneumothorax  demographics only: 0.515  hedge-state lexicon + demographics: 0.776  TF-IDF LR (n-grams): 0.811  | LMs: 0.838 +- 0.012
+edema         demographics only: 0.705  hedge-state lexicon + demographics: 0.779  TF-IDF LR (n-grams): 0.821  | LMs: 0.824 +- 0.002
+
+=== B. Does the model's confidence match confirmation within each hedge state? (seed-mean predicted vs observed rate, test) ===
+pneumonia: negated: pred 0.134 / obs 0.052 (n=1237); affirmed: pred 0.322 / obs 0.275 (n=2046); hedged-probable: pred 0.278 / obs 0.279 (n=240); hedged-possible: pred 0.285 / obs 0.253 (n=463)
+effusion: negated: pred 0.042 / obs 0.015 (n=2319); affirmed: pred 0.159 / obs 0.156 (n=2493); hedged-probable: pred 0.105 / obs 0.083 (n=288); hedged-possible: pred 0.107 / obs 0.073 (n=232)
+pneumothorax: negated: pred 0.022 / obs 0.014 (n=3227); affirmed: pred 0.134 / obs 0.117 (n=744); hedged-probable: pred 0.074 / obs 0.000 (n=16); hedged-possible: pred 0.131 / obs 0.036 (n=56)
+edema: negated: pred 0.250 / obs 0.208 (n=846); affirmed: pred 0.544 / obs 0.543 (n=1748); hedged-probable: pred 0.363 / obs 0.397 (n=199); hedged-possible: pred 0.419 / obs 0.402 (n=224)
+
+=== C. Hedge-edit probes (affirmed reports; edit only the first mention of the finding), logit change vs original, mean over seeds ===
+pneumonia       EDIT ALL MENTIONS  dlogit: possible -0.07 probable -0.02 cannot_exclude -0.24 negated -0.35 | order holds 0.46
+pneumonia       CONTROL neutral word 'mild' dlogit -0.06
+pneumonia     n=1937  dlogit: possible -0.04 probable +0.00 cannot_exclude -0.14 negated -0.22 | full order orig>=probable>=possible>=negated holds 0.44; negated<orig 0.76 | removing a hedge on hedged reports raises score in 0.43 (mean dlogit +0.04, n=594)
+effusion        EDIT ALL MENTIONS  dlogit: possible -0.05 probable -0.00 cannot_exclude -0.26 negated -0.24 | order holds 0.49
+effusion        CONTROL neutral word 'mild' dlogit -0.04
+effusion      n=2116  dlogit: possible -0.03 probable +0.01 cannot_exclude -0.19 negated -0.17 | full order orig>=probable>=possible>=negated holds 0.47; negated<orig 0.65 | removing a hedge on hedged reports raises score in 0.36 (mean dlogit +0.02, n=362)
+pneumothorax    EDIT ALL MENTIONS  dlogit: possible -0.15 probable -0.05 cannot_exclude -0.50 negated -0.47 | order holds 0.56
+pneumothorax    CONTROL neutral word 'mild' dlogit -0.00
+pneumothorax  n=698  dlogit: possible -0.08 probable -0.01 cannot_exclude -0.37 negated -0.33 | full order orig>=probable>=possible>=negated holds 0.54; negated<orig 0.64 | removing a hedge on hedged reports raises score in 0.51 (mean dlogit +0.08, n=59)
+edema           EDIT ALL MENTIONS  dlogit: possible -0.14 probable -0.09 cannot_exclude -0.45 negated -0.55 | order holds 0.55
+edema           CONTROL neutral word 'mild' dlogit -0.09
+edema         n=1625  dlogit: possible -0.07 probable -0.04 cannot_exclude -0.24 negated -0.29 | full order orig>=probable>=possible>=negated holds 0.50; negated<orig 0.79 | removing a hedge on hedged reports raises score in 0.40 (mean dlogit -0.01, n=343)
+
+=== D. Conformal deferral. A finding is 'cleared' if score <= lambda; critical = ICD-confirmed. Pool cal+test admissions (patient-disjoint), 200 random half/half splits, alpha=0.05, mean over seeds ===
+
+pneumonia: critical (confirmed) share 0.148
+  global       miss by state: absent 0.089; negated 0.128; affirmed 0.023; hedged-probable 0.032; hedged-possible 0.016 | released non-critical 0.325
+  hedge-level  miss by state: absent 0.050; negated 0.048; affirmed 0.049; hedged-probable 0.043; hedged-possible 0.043 | released non-critical 0.263
+
+effusion: critical (confirmed) share 0.069
+  global       miss by state: absent 0.081; negated 0.173; affirmed 0.026; hedged-probable 0.060; hedged-possible 0.132 | released non-critical 0.300
+  hedge-level  miss by state: absent 0.048; negated 0.165; affirmed 0.050; hedged-probable 0.060; hedged-possible 0.132 | released non-critical 0.292
+
+pneumothorax: critical (confirmed) share 0.021
+  global       miss by state: absent 0.147; negated 0.077; affirmed 0.006; hedged-possible 0.084 | released non-critical 0.328
+  hedge-level  miss by state: absent 0.147; negated 0.063; affirmed 0.042; hedged-possible 0.084 | released non-critical 0.313
+
+edema: critical (confirmed) share 0.257
+  global       miss by state: absent 0.094; negated 0.052; affirmed 0.016; hedged-probable 0.033; hedged-possible 0.052 | released non-critical 0.376
+  hedge-level  miss by state: absent 0.050; negated 0.048; affirmed 0.050; hedged-probable 0.044; hedged-possible 0.042 | released non-critical 0.323

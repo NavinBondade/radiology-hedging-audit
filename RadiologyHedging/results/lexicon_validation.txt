@@ -1,0 +1,9 @@
+sample sizes by lexicon code: {1: 100, 2: 100, 3: 75, 4: 75}
+LLM parse failures: 0
+agreement lexicon vs LLM (3-way): 0.597 kappa: 0.324 n= 350
+               llm ABSENT  llm PRESENT  llm UNCERTAIN
+lex ABSENT             52            1             47
+lex PRESENT             1            7             92
+lex UNCERTAIN           0            0            150
+lexicon 'probable' sentences: LLM says UNCERTAIN 1.00, PRESENT 0.00, ABSENT 0.00 (n=75)
+lexicon 'possible' sentences: LLM says UNCERTAIN 1.00, PRESENT 0.00, ABSENT 0.00 (n=75)

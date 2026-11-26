@@ -1,0 +1,21 @@
+RQ1 robustness. Odds ratios vs AFFIRMED, adjusted for age (per decade), sex, portable view. Logistic regression, 95% CI with standard errors clustered by patient (SUBJECT_ID).
+
+pneumonia     lexicon v1  outcome any code                  base rate 0.200 | negated OR 0.17 [0.16, 0.20]; hedged-probable OR 1.00 [0.88, 1.15]; hedged-possible OR 0.69 [0.62, 0.77]
+pneumonia     lexicon v1  outcome code in top-5 positions   base rate 0.162 | negated OR 0.17 [0.15, 0.20]; hedged-probable OR 1.01 [0.87, 1.16]; hedged-possible OR 0.69 [0.61, 0.78]
+pneumonia     lexicon v2  outcome any code                  base rate 0.203 | negated OR 0.18 [0.16, 0.21]; hedged-probable OR 1.27 [1.09, 1.49]; hedged-possible OR 0.79 [0.69, 0.91]
+pneumonia     lexicon v2  outcome code in top-5 positions   base rate 0.165 | negated OR 0.18 [0.16, 0.21]; hedged-probable OR 1.24 [1.05, 1.46]; hedged-possible OR 0.74 [0.63, 0.86]
+
+effusion      lexicon v1  outcome any code                  base rate 0.083 | negated OR 0.10 [0.08, 0.11]; hedged-probable OR 0.60 [0.50, 0.72]; hedged-possible OR 0.44 [0.35, 0.55]
+effusion      lexicon v1  outcome code in top-5 positions   base rate 0.050 | negated OR 0.09 [0.07, 0.11]; hedged-probable OR 0.55 [0.43, 0.69]; hedged-possible OR 0.41 [0.31, 0.55]
+effusion      lexicon v2  outcome any code                  base rate 0.087 | negated OR 0.11 [0.09, 0.13]; hedged-probable OR 0.58 [0.46, 0.74]; hedged-possible OR 0.37 [0.27, 0.50]
+effusion      lexicon v2  outcome code in top-5 positions   base rate 0.053 | negated OR 0.10 [0.08, 0.13]; hedged-probable OR 0.46 [0.33, 0.64]; hedged-possible OR 0.27 [0.17, 0.43]
+
+pneumothorax  lexicon v1  outcome any code                  base rate 0.033 | negated OR 0.07 [0.06, 0.08]; hedged-probable OR 0.61 [0.26, 1.42]; hedged-possible OR 0.36 [0.20, 0.65]
+pneumothorax  lexicon v1  outcome code in top-5 positions   base rate 0.023 | negated OR 0.06 [0.05, 0.07]; hedged-probable OR 0.56 [0.20, 1.54]; hedged-possible OR 0.29 [0.14, 0.63]
+pneumothorax  lexicon v2  outcome any code                  base rate 0.035 | negated OR 0.11 [0.09, 0.13]; hedged-probable OR 1.38 [0.67, 2.82]; hedged-possible OR 0.59 [0.28, 1.22]
+pneumothorax  lexicon v2  outcome code in top-5 positions   base rate 0.024 | negated OR 0.09 [0.07, 0.12]; hedged-probable OR 0.79 [0.28, 2.18]; hedged-possible OR 0.73 [0.33, 1.59]
+
+edema         lexicon v1  outcome any code                  base rate 0.416 | negated OR 0.22 [0.20, 0.24]; hedged-probable OR 0.72 [0.63, 0.82]; hedged-possible OR 0.61 [0.53, 0.71]
+edema         lexicon v1  outcome code in top-5 positions   base rate 0.333 | negated OR 0.26 [0.23, 0.29]; hedged-probable OR 0.65 [0.56, 0.75]; hedged-possible OR 0.61 [0.52, 0.71]
+edema         lexicon v2  outcome any code                  base rate 0.431 | negated OR 0.23 [0.21, 0.25]; hedged-probable OR 0.67 [0.57, 0.79]; hedged-possible OR 0.44 [0.35, 0.54]
+edema         lexicon v2  outcome code in top-5 positions   base rate 0.347 | negated OR 0.26 [0.24, 0.29]; hedged-probable OR 0.65 [0.55, 0.77]; hedged-possible OR 0.43 [0.34, 0.54]

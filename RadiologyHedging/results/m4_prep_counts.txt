@@ -1,0 +1,4 @@
+MIMIC-IV-Note chest reports with an admission id: 238776
+patients: 57045
+admissions: 93776
+(aggregate counts from scripts/mimic4_prep.py; no patient-level data)

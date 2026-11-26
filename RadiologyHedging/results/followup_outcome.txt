@@ -1,0 +1,58 @@
+Follow-up resolution. 179106 index->next pairs (78.9% of chest reports have a later chest report in the same admission).
+Columns: index state | n index reports | follow-up rate | among followed up: next report says [plain, probable, possible, negated, absent] | 'resolved-negative' = negated / (negated + plain + probable + possible) among pairs where the next report mentions the finding.
+
+--- pneumonia, lexicon v1
+   plain     n= 66033 follow-up 0.799 | next: plain 0.516 probable 0.045 possible 0.067 negated 0.055 absent 0.317 | resolved-negative 0.081 (n mentioned=36053)
+   probable  n=  8656 follow-up 0.828 | next: plain 0.384 probable 0.105 possible 0.080 negated 0.052 absent 0.378 | resolved-negative 0.084 (n mentioned=4457)
+   possible  n= 13855 follow-up 0.808 | next: plain 0.345 probable 0.060 possible 0.123 negated 0.065 absent 0.407 | resolved-negative 0.109 (n mentioned=6639)
+   negated   n= 23436 follow-up 0.722 | next: plain 0.192 probable 0.027 possible 0.051 negated 0.188 absent 0.543 | resolved-negative 0.410 (n mentioned=7728)
+   resolved-negative gap vs plain: possible +0.028 [+0.019, +0.037]; probable +0.003 [-0.006, +0.011] (patient-cluster bootstrap, 300 reps)
+
+--- effusion, lexicon v1
+   plain     n= 90687 follow-up 0.790 | next: plain 0.662 probable 0.057 possible 0.029 negated 0.057 absent 0.195 | resolved-negative 0.070 (n mentioned=57652)
+   probable  n= 10533 follow-up 0.834 | next: plain 0.533 probable 0.112 possible 0.042 negated 0.059 absent 0.254 | resolved-negative 0.080 (n mentioned=6547)
+   possible  n=  7458 follow-up 0.828 | next: plain 0.450 probable 0.077 possible 0.067 negated 0.106 absent 0.300 | resolved-negative 0.151 (n mentioned=4322)
+   negated   n= 41196 follow-up 0.733 | next: plain 0.225 probable 0.028 possible 0.033 negated 0.325 absent 0.390 | resolved-negative 0.532 (n mentioned=18440)
+   resolved-negative gap vs plain: possible +0.081 [+0.070, +0.091]; probable +0.009 [+0.003, +0.016] (patient-cluster bootstrap, 300 reps)
+
+--- pneumothorax, lexicon v1
+   plain     n= 27127 follow-up 0.836 | next: plain 0.527 probable 0.009 possible 0.018 negated 0.233 absent 0.214 | resolved-negative 0.296 (n mentioned=17829)
+   probable  n=   656 follow-up 0.880 | next: plain 0.508 probable 0.045 possible 0.036 negated 0.213 absent 0.198 | resolved-negative 0.266 (n mentioned=463)
+   possible  n=  1783 follow-up 0.845 | next: plain 0.323 probable 0.013 possible 0.050 negated 0.323 absent 0.292 | resolved-negative 0.456 (n mentioned=1067)
+   negated   n= 81994 follow-up 0.782 | next: plain 0.087 probable 0.002 possible 0.008 negated 0.434 absent 0.469 | resolved-negative 0.818 (n mentioned=34044)
+   resolved-negative gap vs plain: possible +0.160 [+0.130, +0.190]; probable -0.030 [-0.069, +0.012] (patient-cluster bootstrap, 300 reps)
+
+--- edema, lexicon v1
+   plain     n= 55526 follow-up 0.814 | next: plain 0.535 probable 0.048 possible 0.038 negated 0.043 absent 0.336 | resolved-negative 0.065 (n mentioned=29987)
+   probable  n=  8145 follow-up 0.843 | next: plain 0.379 probable 0.117 possible 0.065 negated 0.033 absent 0.407 | resolved-negative 0.055 (n mentioned=4070)
+   possible  n=  6903 follow-up 0.841 | next: plain 0.325 probable 0.078 possible 0.107 negated 0.041 absent 0.449 | resolved-negative 0.074 (n mentioned=3199)
+   negated   n= 16859 follow-up 0.724 | next: plain 0.156 probable 0.024 possible 0.021 negated 0.155 absent 0.644 | resolved-negative 0.436 (n mentioned=4344)
+   resolved-negative gap vs plain: possible +0.009 [-0.000, +0.018]; probable -0.010 [-0.017, -0.001] (patient-cluster bootstrap, 300 reps)
+
+--- pneumonia, lexicon v2
+   plain     n= 67342 follow-up 0.798 | next: plain 0.521 probable 0.028 possible 0.036 negated 0.049 absent 0.366 | resolved-negative 0.077 (n mentioned=34060)
+   probable  n=  5384 follow-up 0.823 | next: plain 0.395 probable 0.076 possible 0.051 negated 0.047 absent 0.431 | resolved-negative 0.082 (n mentioned=2518)
+   possible  n=  8043 follow-up 0.827 | next: plain 0.332 probable 0.044 possible 0.088 negated 0.049 absent 0.488 | resolved-negative 0.096 (n mentioned=3405)
+   negated   n= 20250 follow-up 0.716 | next: plain 0.204 probable 0.018 possible 0.030 negated 0.167 absent 0.581 | resolved-negative 0.399 (n mentioned=6085)
+   resolved-negative gap vs plain: possible +0.019 [+0.009, +0.030]; probable +0.005 [-0.006, +0.017] (patient-cluster bootstrap, 300 reps)
+
+--- effusion, lexicon v2
+   plain     n= 88934 follow-up 0.785 | next: plain 0.607 probable 0.035 possible 0.016 negated 0.046 absent 0.295 | resolved-negative 0.066 (n mentioned=49201)
+   probable  n=  6850 follow-up 0.838 | next: plain 0.484 probable 0.085 possible 0.030 negated 0.043 absent 0.358 | resolved-negative 0.068 (n mentioned=3684)
+   possible  n=  4472 follow-up 0.824 | next: plain 0.406 probable 0.056 possible 0.053 negated 0.075 absent 0.409 | resolved-negative 0.128 (n mentioned=2177)
+   negated   n= 28425 follow-up 0.736 | next: plain 0.231 probable 0.020 possible 0.020 negated 0.238 absent 0.491 | resolved-negative 0.467 (n mentioned=10661)
+   resolved-negative gap vs plain: possible +0.062 [+0.048, +0.077]; probable +0.002 [-0.006, +0.010] (patient-cluster bootstrap, 300 reps)
+
+--- pneumothorax, lexicon v2
+   plain     n= 24252 follow-up 0.819 | next: plain 0.457 probable 0.006 possible 0.010 negated 0.218 absent 0.309 | resolved-negative 0.316 (n mentioned=13731)
+   probable  n=   500 follow-up 0.878 | next: plain 0.462 probable 0.027 possible 0.036 negated 0.221 absent 0.253 | resolved-negative 0.296 (n mentioned=328)
+   possible  n=   925 follow-up 0.857 | next: plain 0.282 probable 0.016 possible 0.069 negated 0.293 absent 0.339 | resolved-negative 0.443 (n mentioned=524)
+   negated   n= 66534 follow-up 0.788 | next: plain 0.072 probable 0.002 possible 0.004 negated 0.367 absent 0.555 | resolved-negative 0.825 (n mentioned=23325)
+   resolved-negative gap vs plain: possible +0.127 [+0.079, +0.174]; probable -0.020 [-0.070, +0.032] (patient-cluster bootstrap, 300 reps)
+
+--- edema, lexicon v2
+   plain     n= 56888 follow-up 0.810 | next: plain 0.539 probable 0.032 possible 0.016 negated 0.032 absent 0.380 | resolved-negative 0.052 (n mentioned=28558)
+   probable  n=  5848 follow-up 0.846 | next: plain 0.380 probable 0.091 possible 0.040 negated 0.023 absent 0.466 | resolved-negative 0.042 (n mentioned=2641)
+   possible  n=  3449 follow-up 0.851 | next: plain 0.296 probable 0.064 possible 0.076 negated 0.029 absent 0.535 | resolved-negative 0.062 (n mentioned=1364)
+   negated   n= 12690 follow-up 0.721 | next: plain 0.162 probable 0.017 possible 0.010 negated 0.121 absent 0.690 | resolved-negative 0.390 (n mentioned=2839)
+   resolved-negative gap vs plain: possible +0.010 [-0.002, +0.026]; probable -0.010 [-0.018, -0.002] (patient-cluster bootstrap, 300 reps)

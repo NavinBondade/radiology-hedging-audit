@@ -1,0 +1,53 @@
+RQ1a. Confirmation rate (ICD code on same admission) by assertion state, one random report per admission mentioning the finding
+
+pneumonia: n=31,110 admissions mentioning; overall code rate 0.180
+   negated            n=  9989  confirmed 0.058 [0.053, 0.062]
+   affirmed           n= 15264  confirmed 0.247 [0.241, 0.253]
+   hedged-probable    n=  2105  confirmed 0.232 [0.214, 0.251]
+   hedged-possible    n=  3752  confirmed 0.202 [0.190, 0.214]
+
+effusion: n=34,983 admissions mentioning; overall code rate 0.075
+   negated            n= 15231  confirmed 0.015 [0.014, 0.017]
+   affirmed           n= 16019  confirmed 0.133 [0.127, 0.139]
+   hedged-probable    n=  2014  confirmed 0.082 [0.070, 0.095]
+   hedged-possible    n=  1719  confirmed 0.058 [0.046, 0.069]
+
+pneumothorax: n=31,657 admissions mentioning; overall code rate 0.025
+   negated            n= 25890  confirmed 0.009 [0.007, 0.010]
+   affirmed           n=  5257  confirmed 0.105 [0.097, 0.113]
+   hedged-probable    n=   117  confirmed 0.085 [0.043, 0.137]
+   hedged-possible    n=   393  confirmed 0.056 [0.033, 0.084]
+
+edema: n=26,183 admissions mentioning; overall code rate 0.345
+   negated            n=  8109  confirmed 0.177 [0.170, 0.185]
+   affirmed           n= 14064  confirmed 0.447 [0.438, 0.454]
+   hedged-probable    n=  2095  confirmed 0.336 [0.315, 0.356]
+   hedged-possible    n=  1915  confirmed 0.317 [0.297, 0.339]
+
+RQ1b. Is the hedge ORDER monotone (affirmed > probable > possible > negated)? Fraction of findings where confirmation rates are in that order:
+   4 of 4
+
+RQ1c. Hedged = probable or possible. Confirmation rate of HEDGED findings by subgroup (pooled over findings are NOT mixed: pneumonia and edema shown separately)
+
+pneumonia (hedged n=5857)
+   <40: 0.163 (n=711); 40-64: 0.213 (n=2064); 65-79: 0.227 (n=1806); 80+: 0.221 (n=1276)
+   F: 0.217 (n=2512); M: 0.210 (n=3345)
+   PA/lateral/other: 0.171 (n=1309); portable: 0.225 (n=4548)
+
+edema (hedged n=4010)
+   <40: 0.080 (n=662); 40-64: 0.273 (n=1346); 65-79: 0.410 (n=1247); 80+: 0.503 (n=755)
+   F: 0.350 (n=1731); M: 0.310 (n=2279)
+   PA/lateral/other: 0.282 (n=870); portable: 0.339 (n=3140)
+
+effusion (hedged n=3733)
+   <40: 0.070 (n=273); 40-64: 0.082 (n=1274); 65-79: 0.068 (n=1220); 80+: 0.062 (n=966)
+   F: 0.065 (n=1548); M: 0.076 (n=2185)
+   PA/lateral/other: 0.065 (n=565); portable: 0.072 (n=3168)
+
+RQ1d. Same, difference hedged-possible minus affirmed rate within subgroup (how far below 'sure' a hedge sits):
+   pneumonia  ageband  <40: -0.056; 40-64: -0.035; 65-79: -0.042; 80+: -0.056
+   pneumonia  GENDER   F: -0.043; M: -0.046
+   pneumonia  view     PA/lateral/other: -0.060; portable: -0.044
+   edema      ageband  <40: -0.061; 40-64: -0.100; 65-79: -0.078; 80+: -0.109
+   edema      GENDER   F: -0.116; M: -0.141
+   edema      view     PA/lateral/other: -0.170; portable: -0.118

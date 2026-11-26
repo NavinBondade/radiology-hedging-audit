@@ -1,0 +1,9 @@
+Round 2 (few-shot, CPU). Agreement of lexicon with local 3B LLM (3 classes: ABSENT / PRESENT / UNCERTAIN)
+sentences where v1 == v2   lexicon v1: agreement 0.613  kappa 0.412  n=240
+sentences where v1 == v2   lexicon v2: agreement 0.613  kappa 0.412  n=240
+sentences where v1 != v2   lexicon v1: agreement 0.408  kappa 0.105  n=120
+sentences where v1 != v2   lexicon v2: agreement 0.133  kappa 0.031  n=120
+all sampled                lexicon v1: agreement 0.544  kappa 0.300  n=360
+all sampled                lexicon v2: agreement 0.453  kappa 0.272  n=360
+where v1==v2, LLM label share by lexicon class: ABSENT-class '1': {'ABSENT': 0.98, 'UNCERTAIN': 0.02}; PRESENT-class '2': {'ABSENT': 0.8, 'PRESENT': 0.12, 'UNCERTAIN': 0.08}; UNCERTAIN-class '3': {'ABSENT': 0.5, 'UNCERTAIN': 0.4, 'PRESENT': 0.1}; UNCERTAIN-class '4': {'UNCERTAIN': 0.95, 'ABSENT': 0.05}
+disagreements: LLM sides with v1 0.41, with v2 0.13, neither 0.48 (n=120)

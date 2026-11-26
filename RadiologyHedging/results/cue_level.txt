@@ -1,0 +1,43 @@
+Per-cue calibration (v2 clause rules). conf = ICD-confirmed rate (one random report per admission); resneg = share of next-report mentions that negate the finding; n shown; rows with n < 80 omitted.
+
+--- pneumonia: plain confirmation 0.262 (n=10006); plain resolved-negative 0.077
+   may / might / could            n=  694 conf 0.241   resneg 0.092 (n=1822)
+   cannot exclude / not excluded  n=  282 conf 0.170   resneg 0.102 (n=620)
+   consistent with                n=  278 conf 0.259   resneg 0.070 (n=979)
+   likely                         n=  264 conf 0.303   resneg 0.080 (n=700)
+   possible                       n=  228 conf 0.224   resneg 0.104 (n=632)
+   multiple                       n=  209 conf 0.263   resneg 0.083 (n=637)
+   concerning for                 n=  144 conf 0.410   resneg 0.064 (n=438)
+   suggest(ive)                   n=  140 conf 0.250   resneg 0.115 (n=436)
+   probable                       n=   89 conf 0.281   resneg 0.059 (n=289)
+
+--- effusion: plain confirmation 0.132 (n=12633); plain resolved-negative 0.066
+   may / might / could            n=  539 conf 0.082   resneg 0.114 (n=1465)
+   likely                         n=  391 conf 0.087   resneg 0.059 (n=1489)
+   probable                       n=  361 conf 0.072   resneg 0.055 (n=1379)
+   consistent with                n=  260 conf 0.077   resneg 0.043 (n=1140)
+   suggest(ive)                   n=  226 conf 0.088   resneg 0.091 (n=645)
+   possible                       n=  198 conf 0.061   resneg 0.094 (n=575)
+   multiple                       n=  136 conf 0.096   resneg 0.120 (n=366)
+   cannot exclude / not excluded  n=  117 conf 0.034   resneg 0.127 (n=339)
+
+--- pneumothorax: plain confirmation 0.107 (n=3794); plain resolved-negative 0.318
+
+--- edema: plain confirmation 0.524 (n=8460); plain resolved-negative 0.053
+   consistent with                n=  400 conf 0.477   resneg 0.037 (n=1427)
+   may / might / could            n=  366 conf 0.322   resneg 0.065 (n=1001)
+   suggest(ive)                   n=  290 conf 0.383   resneg 0.059 (n=786)
+   likely                         n=  289 conf 0.422   resneg 0.034 (n=892)
+   probable                       n=  135 conf 0.393   resneg 0.054 (n=411)
+   multiple                       n=  106 conf 0.377   resneg 0.049 (n=305)
+
+POOLED over findings (cells with n >= 80): confirmation ratio observed/expected-under-plain (<1 = confirmed less than a plain statement); resolved-negative ratio (>1 = negated in the next report more than plain)
+   cannot exclude / not excluded  confirmation ratio 0.58 (0.42-0.74; 52 confirmed)   resolved-negative ratio 1.50 (1.22-1.79; 106 negated)
+   probable                       confirmation ratio 0.73 (0.59-0.87; 104 confirmed)   resolved-negative ratio 0.85 (0.69-1.00; 115 negated)
+   possible                       confirmation ratio 0.73 (0.55-0.92; 63 confirmed)   resolved-negative ratio 1.38 (1.13-1.62; 120 negated)
+   may / might / could            confirmation ratio 0.74 (0.66-0.82; 329 confirmed)   resolved-negative ratio 1.37 (1.24-1.51; 400 negated)
+   suggest(ive)                   confirmation ratio 0.76 (0.64-0.88; 166 confirmed)   resolved-negative ratio 1.31 (1.11-1.52; 155 negated)
+   multiple                       confirmation ratio 0.84 (0.68-1.00; 108 confirmed)   resolved-negative ratio 1.25 (1.02-1.48; 112 negated)
+   likely                         confirmation ratio 0.87 (0.76-0.98; 236 confirmed)   resolved-negative ratio 0.87 (0.74-1.00; 174 negated)
+   consistent with                confirmation ratio 0.89 (0.79-1.00; 283 confirmed)   resolved-negative ratio 0.75 (0.64-0.87; 171 negated)
+   concerning for                 confirmation ratio 1.57 (1.17-1.97; 59 confirmed)   resolved-negative ratio 0.83 (0.52-1.13; 28 negated)

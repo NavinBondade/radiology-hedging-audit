@@ -1,0 +1,22 @@
+MIMIC-IV-Note RQ1 replication: 93683 admissions (one random chest report each, admissions with diagnosis codes); ICD-9 and ICD-10 combined.
+Confirmation rate by state [n]:
+-- lexicon v1
+   pneumonia     base rate 0.109 | negated 0.034 [28050]  plain 0.218 [17310]  probable 0.345 [3097]  possible 0.171 [6583]
+   effusion      base rate 0.062 | negated 0.008 [47383]  plain 0.181 [23137]  probable 0.094 [2865]  possible 0.074 [2688]
+   pneumothorax  base rate 0.014 | negated 0.006 [59214]  plain 0.169 [4687]  probable 0.194 [108]  possible 0.063 [540]
+   edema         base rate 0.266 | negated 0.200 [15818]  plain 0.563 [18627]  probable 0.518 [1829]  possible 0.473 [2866]
+-- lexicon v2
+   pneumonia     base rate 0.109 | negated 0.038 [33202]  plain 0.274 [11216]  probable 0.404 [2607]  possible 0.243 [3458]
+   effusion      base rate 0.062 | negated 0.010 [37179]  plain 0.121 [32922]  probable 0.099 [2698]  possible 0.066 [1776]
+   pneumothorax  base rate 0.014 | negated 0.008 [50152]  plain 0.050 [13355]  probable 0.198 [86]  possible 0.126 [167]
+   edema         base rate 0.266 | negated 0.260 [16772]  plain 0.528 [16171]  probable 0.541 [1809]  possible 0.440 [1242]
+
+Adjusted odds ratios vs affirmed (patient-clustered 95% CI):
+   pneumonia     lexicon v1 | negated OR 0.13 [0.12, 0.14]; hedged-probable OR 1.86 [1.72, 2.03]; hedged-possible OR 0.73 [0.68, 0.79]
+   effusion      lexicon v1 | negated OR 0.04 [0.03, 0.04]; hedged-probable OR 0.44 [0.38, 0.50]; hedged-possible OR 0.34 [0.30, 0.40]
+   pneumothorax  lexicon v1 | negated OR 0.03 [0.03, 0.03]; hedged-probable OR 1.20 [0.73, 1.96]; hedged-possible OR 0.33 [0.23, 0.47]
+   edema         lexicon v1 | negated OR 0.21 [0.20, 0.22]; hedged-probable OR 0.84 [0.76, 0.93]; hedged-possible OR 0.71 [0.65, 0.77]
+   pneumonia     lexicon v2 | negated OR 0.10 [0.10, 0.11]; hedged-probable OR 1.78 [1.63, 1.95]; hedged-possible OR 0.84 [0.77, 0.92]
+   effusion      lexicon v2 | negated OR 0.07 [0.07, 0.08]; hedged-probable OR 0.68 [0.60, 0.78]; hedged-possible OR 0.46 [0.38, 0.56]
+   pneumothorax  lexicon v2 | negated OR 0.13 [0.11, 0.15]; hedged-probable OR 3.66 [2.05, 6.56]; hedged-possible OR 1.88 [1.16, 3.04]
+   edema         lexicon v2 | negated OR 0.33 [0.31, 0.35]; hedged-probable OR 1.05 [0.95, 1.16]; hedged-possible OR 0.70 [0.62, 0.80]

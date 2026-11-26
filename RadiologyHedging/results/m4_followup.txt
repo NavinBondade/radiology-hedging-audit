@@ -1,0 +1,56 @@
+MIMIC-IV-Note follow-up resolution: 238776 chest reports, 144976 index->next pairs (60.7% have a later chest report in the same admission).
+--- pneumonia, lexicon v2
+   plain     n= 35562 follow-up 0.681 | resolved-negative 0.158 (n mentioned=12580)
+   probable  n=  7915 follow-up 0.675 | resolved-negative 0.145 (n mentioned=2982)
+   possible  n=  9366 follow-up 0.668 | resolved-negative 0.224 (n mentioned=3056)
+   negated   n= 56101 follow-up 0.424 | resolved-negative 0.615 (n mentioned=10278)
+   resolved-negative gap vs plain: possible +0.066 [+0.051, +0.081]; probable -0.013 [-0.026, +0.001]
+
+--- effusion, lexicon v2
+   plain     n= 96175 follow-up 0.642 | resolved-negative 0.141 (n mentioned=48616)
+   probable  n= 10247 follow-up 0.738 | resolved-negative 0.122 (n mentioned=5668)
+   possible  n=  5103 follow-up 0.682 | resolved-negative 0.196 (n mentioned=2506)
+   negated   n= 67538 follow-up 0.473 | resolved-negative 0.535 (n mentioned=22317)
+   resolved-negative gap vs plain: possible +0.055 [+0.040, +0.071]; probable -0.019 [-0.027, -0.010]
+
+--- pneumothorax, lexicon v2
+   plain     n= 29666 follow-up 0.580 | resolved-negative 0.409 (n mentioned=13652)
+   probable  n=   396 follow-up 0.803 | resolved-negative 0.395 (n mentioned=266)
+   possible  n=   782 follow-up 0.817 | resolved-negative 0.553 (n mentioned=514)
+   negated   n=119949 follow-up 0.593 | resolved-negative 0.888 (n mentioned=43077)
+   resolved-negative gap vs plain: possible +0.144 [+0.100, +0.191]; probable -0.014 [-0.077, +0.047]
+
+--- edema, lexicon v2
+   plain     n= 51548 follow-up 0.692 | resolved-negative 0.138 (n mentioned=21733)
+   probable  n=  6279 follow-up 0.727 | resolved-negative 0.092 (n mentioned=2791)
+   possible  n=  4178 follow-up 0.727 | resolved-negative 0.133 (n mentioned=1542)
+   negated   n= 34775 follow-up 0.520 | resolved-negative 0.536 (n mentioned=7190)
+   resolved-negative gap vs plain: possible -0.005 [-0.022, +0.011]; probable -0.046 [-0.057, -0.033]
+
+--- pneumonia, lexicon v1
+   plain     n= 45610 follow-up 0.615 | resolved-negative 0.154 (n mentioned=16088)
+   probable  n= 10027 follow-up 0.698 | resolved-negative 0.116 (n mentioned=4122)
+   possible  n= 16064 follow-up 0.613 | resolved-negative 0.190 (n mentioned=5278)
+   negated   n= 48718 follow-up 0.439 | resolved-negative 0.529 (n mentioned=9821)
+   resolved-negative gap vs plain: possible +0.036 [+0.023, +0.049]; probable -0.038 [-0.048, -0.027]
+
+--- effusion, lexicon v1
+   plain     n= 84229 follow-up 0.697 | resolved-negative 0.106 (n mentioned=47915)
+   probable  n= 10662 follow-up 0.737 | resolved-negative 0.122 (n mentioned=6037)
+   possible  n=  7575 follow-up 0.692 | resolved-negative 0.213 (n mentioned=3938)
+   negated   n= 81412 follow-up 0.445 | resolved-negative 0.599 (n mentioned=25866)
+   resolved-negative gap vs plain: possible +0.108 [+0.094, +0.121]; probable +0.016 [+0.008, +0.027]
+
+--- pneumothorax, lexicon v1
+   plain     n= 18919 follow-up 0.760 | resolved-negative 0.306 (n mentioned=12280)
+   probable  n=   514 follow-up 0.817 | resolved-negative 0.332 (n mentioned=334)
+   possible  n=  1630 follow-up 0.690 | resolved-negative 0.573 (n mentioned=866)
+   negated   n=131270 follow-up 0.565 | resolved-negative 0.893 (n mentioned=45011)
+   resolved-negative gap vs plain: possible +0.267 [+0.231, +0.303]; probable +0.027 [-0.028, +0.074]
+
+--- edema, lexicon v1
+   plain     n= 58576 follow-up 0.684 | resolved-negative 0.113 (n mentioned=25757)
+   probable  n=  6243 follow-up 0.724 | resolved-negative 0.076 (n mentioned=2873)
+   possible  n=  8015 follow-up 0.658 | resolved-negative 0.130 (n mentioned=2875)
+   negated   n= 32428 follow-up 0.512 | resolved-negative 0.490 (n mentioned=6948)
+   resolved-negative gap vs plain: possible +0.017 [+0.004, +0.031]; probable -0.037 [-0.047, -0.026]

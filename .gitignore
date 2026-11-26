@@ -1,0 +1,20 @@
+# credentialed data and anything derived from it (PhysioNet DUA): never commit
+data/
+outputs/
+checkpoints/
+external/
+artifacts/
+*.npz
+*.pkl
+*.parquet
+*.jsonl
+*.csv
+*.csv.gz
+*.zip
+*.log
+*.out
+# environments and caches
+.venv/
+envs/
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,28 @@
+Conformal miss rates (alpha .05) with v2-lexicon states, set A. mean [SD across 3 seeds | SD across splits]; G global, H hedge-level (fallback <40 confirmed cases in calibration half). n_conf = confirmed cases in pooled data.
+pneumonia     absent    n_conf=  853  G 0.084 [0.001 | 0.014]   H 0.051 [0.000 | 0.012]
+pneumonia     negated   n_conf=  114  G 0.127 [0.012 | 0.035]   H 0.038 [0.001 | 0.028]
+pneumonia     affirmed  n_conf= 1123  G 0.022 [0.001 | 0.005]   H 0.048 [0.001 | 0.011]
+pneumonia     probable  n_conf=  106  G 0.031 [0.010 | 0.016]   H 0.043 [0.001 | 0.039]
+pneumonia     possible  n_conf=  119  G 0.016 [0.010 | 0.009]   H 0.043 [0.004 | 0.030]
+pneumonia     released non-confirmed: global 0.326, hedge-level 0.271
+
+effusion      absent    n_conf=  260  G 0.081 [0.008 | 0.021]   H 0.049 [0.000 | 0.022]
+effusion      negated   n_conf=   44  G 0.149 [0.022 | 0.057]   H 0.149 [0.022 | 0.057]
+effusion      affirmed  n_conf=  722  G 0.030 [0.002 | 0.007]   H 0.050 [0.001 | 0.013]
+effusion      probable  n_conf=   31  G 0.077 [0.052 | 0.039]   H 0.077 [0.052 | 0.039]
+effusion      possible  n_conf=   19  G 0.150 [0.087 | 0.075]   H 0.150 [0.087 | 0.075]
+effusion      released non-confirmed: global 0.301, hedge-level 0.291
+
+pneumothorax  absent    n_conf=   98  G 0.096 [0.016 | 0.037]   H 0.045 [0.002 | 0.029]
+pneumothorax  negated   n_conf=   75  G 0.076 [0.016 | 0.039]   H 0.067 [0.012 | 0.044]
+pneumothorax  affirmed  n_conf=  152  G 0.005 [0.002 | 0.004]   H 0.043 [0.002 | 0.030]
+pneumothorax  probable  n_conf=    0  
+pneumothorax  possible  n_conf=    3  
+pneumothorax  released non-confirmed: global 0.320, hedge-level 0.248
+
+edema         absent    n_conf= 1675  G 0.094 [0.002 | 0.012]   H 0.050 [0.000 | 0.011]
+edema         negated   n_conf=  267  G 0.041 [0.005 | 0.013]   H 0.047 [0.001 | 0.022]
+edema         affirmed  n_conf= 1897  G 0.014 [0.003 | 0.003]   H 0.049 [0.000 | 0.009]
+edema         probable  n_conf=  115  G 0.030 [0.005 | 0.014]   H 0.049 [0.003 | 0.038]
+edema         possible  n_conf=   69  G 0.074 [0.020 | 0.029]   H 0.070 [0.019 | 0.031]
+edema         released non-confirmed: global 0.375, hedge-level 0.326

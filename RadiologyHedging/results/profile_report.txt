@@ -1,0 +1,79 @@
+radiology reports (non-error): 522,279; patients 37,351; admissions 45,526
+
+report kinds (share):
+ modality
+chest (x-ray/other)    0.537
+other                  0.186
+CT                     0.148
+abdomen                0.050
+MRI                    0.044
+ultrasound             0.034
+
+top 12 DESCRIPTION values:
+ DESCRIPTION
+CHEST (PORTABLE AP)           169270
+CHEST (PA & LAT)               43158
+CT HEAD W/O CONTRAST           34485
+CHEST PORT. LINE PLACEMENT     21596
+PORTABLE ABDOMEN                8143
+CHEST (PRE-OP PA & LAT)         8064
+CT CHEST W/CONTRAST             8001
+CT ABDOMEN W/CONTRAST           7304
+MR HEAD W & W/O CONTRAST        7062
+CT CHEST W/O CONTRAST           6745
+CT C-SPINE W/O CONTRAST         4840
+CT ABDOMEN W/O CONTRAST         4823
+
+length in words: mean 208, median 155, p10 96, p90 419
+reports with an IMPRESSION section: 0.737
+
+share of reports containing each hedge-cue family:
+  possible                    0.100
+  probable/likely             0.237
+  may/might/could             0.205
+  suggest/suspicious          0.170
+  cannot exclude/rule out     0.051
+  consistent with             0.169
+  versus/differential         0.084
+  question/?                  0.180
+  correlate clinically        0.116
+
+hedge level (cues from first 8 families), all reports:
+ hedge_level
+none        0.366
+2-3 cues    0.257
+1 cue       0.205
+4+ cues     0.172
+
+hedge level by modality (share with >=1 cue, mean cues per 100 words):
+                          n    any  per100
+modality                                  
+CT                    77406  0.779   0.887
+MRI                   23057  0.832   0.959
+abdomen               26334  0.583   0.853
+chest (x-ray/other)  280311  0.649   1.009
+other                 97380  0.461   0.551
+ultrasound            17791  0.542   0.681
+
+reports linked to admission+patient: 378,920 (0.726)
+
+hedging by age band and sex (share >=1 cue; cues/100 words):
+              n    any  per100
+ageband                       
+<40       55189  0.602   0.828
+40-64    141341  0.633   0.901
+65-79    115047  0.640   0.925
+80+       67343  0.666   1.000
+             n    any  per100
+GENDER                       
+F       155203  0.638   0.921
+M       223717  0.635   0.911
+
+chest reports: 227,106. Share of chest reports with a hedge cue by whether the SAME admission has the diagnosis code:
+  pneumonia (481-486)         admissions with code: 0.276 of chest reports; hedged share 0.684 vs 0.635
+  pleural effusion (511)      admissions with code: 0.138 of chest reports; hedged share 0.644 vs 0.649
+  pneumothorax (5120)         admissions with code: 0.012 of chest reports; hedged share 0.648 vs 0.649
+  CHF (428)                   admissions with code: 0.310 of chest reports; hedged share 0.667 vs 0.640
+  pulmonary embolism (4151)   admissions with code: 0.032 of chest reports; hedged share 0.696 vs 0.647
+
+reports per admission (chest): median 4.0 max 145

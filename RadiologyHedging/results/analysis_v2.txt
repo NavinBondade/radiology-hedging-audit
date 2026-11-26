@@ -1,0 +1,53 @@
+seeds per model: {'base': [0, 1, 2], 'aug': [0, 1, 2], 'augh': [0, 1, 2]}
+
+=== A. Test AUROC (natural reports), mean ± sd over seeds
+pneumonia     base: 0.797 ± 0.004   aug: 0.795 ± 0.004   augh: 0.793 ± 0.006
+effusion      base: 0.792 ± 0.006   aug: 0.799 ± 0.003   augh: 0.800 ± 0.001
+pneumothorax  base: 0.840 ± 0.016   aug: 0.837 ± 0.011   augh: 0.841 ± 0.007
+edema         base: 0.823 ± 0.001   aug: 0.822 ± 0.001   augh: 0.822 ± 0.001
+
+=== B. Calibration inside natural hedge states on test: mean predicted vs observed; 'gap' = |pred-obs| weighted over the 4 stated states (negated, affirmed, probable, possible)
+pneumonia     base  gap 0.052 ± 0.004 | negated pred 0.132 obs 0.052 (n=1237); affirmed pred 0.318 obs 0.275 (n=2046); hedged-probable pred 0.278 obs 0.279 (n=240); hedged-possible pred 0.287 obs 0.253 (n=463)
+pneumonia     aug   gap 0.054 ± 0.009 | negated pred 0.134 obs 0.052 (n=1237); affirmed pred 0.321 obs 0.275 (n=2046); hedged-probable pred 0.280 obs 0.279 (n=240); hedged-possible pred 0.290 obs 0.253 (n=463)
+pneumonia     augh  gap 0.053 ± 0.004 | negated pred 0.132 obs 0.052 (n=1237); affirmed pred 0.321 obs 0.275 (n=2046); hedged-probable pred 0.280 obs 0.279 (n=240); hedged-possible pred 0.288 obs 0.253 (n=463)
+effusion      base  gap 0.018 ± 0.002 | negated pred 0.044 obs 0.015 (n=2319); affirmed pred 0.161 obs 0.156 (n=2493); hedged-probable pred 0.106 obs 0.083 (n=288); hedged-possible pred 0.106 obs 0.073 (n=232)
+effusion      aug   gap 0.016 ± 0.002 | negated pred 0.042 obs 0.015 (n=2319); affirmed pred 0.159 obs 0.156 (n=2493); hedged-probable pred 0.105 obs 0.083 (n=288); hedged-possible pred 0.104 obs 0.073 (n=232)
+effusion      augh  gap 0.018 ± 0.004 | negated pred 0.042 obs 0.015 (n=2319); affirmed pred 0.160 obs 0.156 (n=2493); hedged-probable pred 0.106 obs 0.083 (n=288); hedged-possible pred 0.104 obs 0.073 (n=232)
+pneumothorax  base  gap 0.011 ± 0.002 | negated pred 0.022 obs 0.014 (n=3227); affirmed pred 0.132 obs 0.117 (n=744); hedged-probable pred 0.082 obs 0.000 (n=16); hedged-possible pred 0.126 obs 0.036 (n=56)
+pneumothorax  aug   gap 0.009 ± 0.001 | negated pred 0.021 obs 0.014 (n=3227); affirmed pred 0.126 obs 0.117 (n=744); hedged-probable pred 0.074 obs 0.000 (n=16); hedged-possible pred 0.111 obs 0.036 (n=56)
+pneumothorax  augh  gap 0.011 ± 0.002 | negated pred 0.023 obs 0.014 (n=3227); affirmed pred 0.131 obs 0.117 (n=744); hedged-probable pred 0.084 obs 0.000 (n=16); hedged-possible pred 0.120 obs 0.036 (n=56)
+edema         base  gap 0.018 ± 0.002 | negated pred 0.248 obs 0.208 (n=846); affirmed pred 0.542 obs 0.543 (n=1748); hedged-probable pred 0.354 obs 0.397 (n=199); hedged-possible pred 0.417 obs 0.402 (n=224)
+edema         aug   gap 0.021 ± 0.003 | negated pred 0.248 obs 0.208 (n=846); affirmed pred 0.536 obs 0.543 (n=1748); hedged-probable pred 0.356 obs 0.397 (n=199); hedged-possible pred 0.414 obs 0.402 (n=224)
+edema         augh  gap 0.019 ± 0.006 | negated pred 0.249 obs 0.208 (n=846); affirmed pred 0.543 obs 0.543 (n=1748); hedged-probable pred 0.362 obs 0.397 (n=199); hedged-possible pred 0.419 obs 0.402 (n=224)
+
+=== C. Clean clause-scoped hedge probes on affirmed reports (every mention edited); mean change in logit vs original. Data-implied change (cal+test natural rates, affirmed -> state) shown for comparison
+pneumonia: data-implied  probable +0.01  possible -0.21  |  n=1032
+   base  possible -0.08 cannot_exclude -0.21 probable -0.01 likely +0.06 suspected +0.01 negated -0.31 ctrl_right +0.27 ctrl_visible +0.01 | negated<=possible<=orig in 0.68 | removing clause cues from hedged reports raises score in 0.24
+   aug   possible -0.19 cannot_exclude -0.23 probable -0.19 likely -0.12 suspected -0.13 negated -0.34 ctrl_right +0.30 ctrl_visible -0.03 | negated<=possible<=orig in 0.72 | removing clause cues from hedged reports raises score in 0.26
+   augh  possible -0.18 cannot_exclude -0.27 questionable -0.16 probable -0.16 likely -0.04 suspected -0.04 negated -0.35 ctrl_right +0.26 ctrl_visible -0.02 | negated<=possible<=orig in 0.72 | removing clause cues from hedged reports raises score in 0.24
+effusion: data-implied  probable -0.76  possible -0.75  |  n=1639
+   base  possible -0.06 cannot_exclude -0.21 probable -0.01 likely +0.03 suspected +0.04 negated -0.18 ctrl_right +0.17 ctrl_visible +0.04 | negated<=possible<=orig in 0.76 | removing clause cues from hedged reports raises score in 0.17
+   aug   possible -0.34 cannot_exclude -0.32 probable -0.33 likely -0.29 suspected -0.28 negated -0.33 ctrl_right +0.20 ctrl_visible -0.10 | negated<=possible<=orig in 0.72 | removing clause cues from hedged reports raises score in 0.19
+   augh  possible -0.32 cannot_exclude -0.34 questionable -0.24 probable -0.30 likely -0.22 suspected -0.17 negated -0.32 ctrl_right +0.16 ctrl_visible -0.12 | negated<=possible<=orig in 0.73 | removing clause cues from hedged reports raises score in 0.18
+pneumothorax: data-implied  probable -11.85  possible -1.16  |  n=274
+   base  possible -0.25 cannot_exclude -0.69 probable -0.07 likely -0.06 suspected -0.03 negated -0.60 ctrl_right +0.23 ctrl_visible -0.03 | negated<=possible<=orig in 0.88 | removing clause cues from hedged reports raises score in 0.22
+   aug   possible -0.42 cannot_exclude -0.62 probable -0.33 likely -0.27 suspected -0.27 negated -0.61 ctrl_right +0.26 ctrl_visible -0.07 | negated<=possible<=orig in 0.89 | removing clause cues from hedged reports raises score in 0.24
+   augh  possible -0.46 cannot_exclude -0.71 questionable -0.23 probable -0.34 likely -0.19 suspected -0.09 negated -0.64 ctrl_right +0.25 ctrl_visible -0.06 | negated<=possible<=orig in 0.91 | removing clause cues from hedged reports raises score in 0.21
+edema: data-implied  probable -0.59  possible -0.51  |  n=1164
+   base  possible -0.13 cannot_exclude -0.38 probable -0.08 likely -0.01 suspected -0.09 negated -0.49 ctrl_right +0.12 ctrl_visible -0.07 | negated<=possible<=orig in 0.77 | removing clause cues from hedged reports raises score in 0.19
+   aug   possible -0.41 cannot_exclude -0.48 probable -0.41 likely -0.33 suspected -0.37 negated -0.55 ctrl_right +0.15 ctrl_visible -0.15 | negated<=possible<=orig in 0.79 | removing clause cues from hedged reports raises score in 0.23
+   augh  possible -0.47 cannot_exclude -0.55 questionable -0.38 probable -0.43 likely -0.27 suspected -0.28 negated -0.57 ctrl_right +0.12 ctrl_visible -0.17 | negated<=possible<=orig in 0.71 | removing clause cues from hedged reports raises score in 0.22
+
+=== D. Conformal (alpha .05; 200 patient-level half/half splits; cells <40 confirmed cases fall back to global). Miss by natural hedge state; 'spread' = max-min miss across the four stated states (negated, affirmed, probable, possible) under the GLOBAL threshold
+pneumonia     base  global spread 0.112 | absent 0.089; negated 0.135; affirmed 0.023; hedged-probable 0.022; hedged-possible 0.025 | released non-crit 0.313   [hedge-level released 0.255]
+pneumonia     aug   global spread 0.125 | absent 0.088; negated 0.145; affirmed 0.024; hedged-probable 0.019; hedged-possible 0.020 | released non-crit 0.319   [hedge-level released 0.262]
+pneumonia     augh  global spread 0.108 | absent 0.090; negated 0.125; affirmed 0.024; hedged-probable 0.025; hedged-possible 0.018 | released non-crit 0.307   [hedge-level released 0.243]
+effusion      base  global spread 0.146 | absent 0.079; negated 0.173; affirmed 0.027; hedged-probable 0.084; hedged-possible 0.078 | released non-crit 0.273   [hedge-level released 0.252]
+effusion      aug   global spread 0.148 | absent 0.087; negated 0.173; affirmed 0.025; hedged-probable 0.076; hedged-possible 0.081 | released non-crit 0.284   [hedge-level released 0.267]
+effusion      augh  global spread 0.162 | absent 0.087; negated 0.186; affirmed 0.024; hedged-probable 0.101; hedged-possible 0.065 | released non-crit 0.290   [hedge-level released 0.266]
+pneumothorax  base  global spread 0.144 | absent 0.129; negated 0.076; affirmed 0.006; hedged-possible 0.151 | released non-crit 0.329   [hedge-level released 0.306]
+pneumothorax  aug   global spread 0.071 | absent 0.143; negated 0.073; affirmed 0.003; hedged-possible 0.074 | released non-crit 0.317   [hedge-level released 0.296]
+pneumothorax  augh  global spread 0.073 | absent 0.134; negated 0.077; affirmed 0.003; hedged-possible 0.067 | released non-crit 0.305   [hedge-level released 0.282]
+edema         base  global spread 0.043 | absent 0.093; negated 0.053; affirmed 0.015; hedged-probable 0.041; hedged-possible 0.059 | released non-crit 0.373   [hedge-level released 0.317]
+edema         aug   global spread 0.041 | absent 0.094; negated 0.046; affirmed 0.016; hedged-probable 0.037; hedged-possible 0.057 | released non-crit 0.378   [hedge-level released 0.320]
+edema         augh  global spread 0.044 | absent 0.093; negated 0.051; affirmed 0.016; hedged-probable 0.041; hedged-possible 0.059 | released non-crit 0.374   [hedge-level released 0.325]

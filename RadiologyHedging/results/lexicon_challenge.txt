@@ -1,0 +1,12 @@
+v1: 17/25 correct
+   'There is no change in the pleural effusion.': wanted 2, got 1
+   'No interval change in consolidation.': wanted 2, got 1
+   'Small effusion, likely atelectasis.': wanted 2, got 3
+   'Pneumothorax; possible rib fracture.': wanted 2, got 4
+   'Large effusion with possible loculation.': wanted 2, got 4
+   'No pneumothorax, but small effusion.': wanted 2, got 1
+   'Rule out pneumonia.': wanted 0, got 1
+   'Evaluate for pneumonia.': wanted 0, got 2
+v2: 23/25 correct
+   'Rule out pneumonia.': wanted 0, got 2
+   'Evaluate for pneumonia.': wanted 0, got 2

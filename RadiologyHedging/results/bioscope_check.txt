@@ -1,0 +1,26 @@
+== abstracts.xml: 11871 sentences; with speculation cue 2101; with negation cue 1597
+   speculation vs hedge lexicon (probable+possible cues): sentence precision 0.856 recall 0.559 F1 0.676 (tp 1174, fp 197, fn 927)
+   negation vs NEG lexicon as used for findings: sentence precision 0.835 recall 0.222 F1 0.350 (tp 354, fp 70, fn 1243)
+   negation vs NEG lexicon extended with not/cannot/nor/lack of: sentence precision 0.895 recall 0.932 F1 0.913 (tp 1488, fp 174, fn 109)
+   per-cue precision (share of lexicon matches annotated as speculation cues), cues with >= 30 matches:
+      may                    n=  517 precision 1.00
+      suggest                n=  327 precision 1.00
+      could                  n=  160 precision 0.42
+      suggesting             n=  150 precision 1.00
+      differential           n=   73 precision 0.00
+      might                  n=   72 precision 1.00
+      suggests               n=   66 precision 1.00
+      likely                 n=   60 precision 1.00
+      possible               n=   56 precision 0.98
+      consistent with        n=   56 precision 0.02
+== full_papers.xml: 2670 sentences; with speculation cue 519; with negation cue 339
+   speculation vs hedge lexicon (probable+possible cues): sentence precision 0.664 recall 0.511 F1 0.577 (tp 265, fp 134, fn 254)
+   negation vs NEG lexicon as used for findings: sentence precision 0.810 recall 0.239 F1 0.369 (tp 81, fp 19, fn 258)
+   negation vs NEG lexicon extended with not/cannot/nor/lack of: sentence precision 0.832 recall 0.879 F1 0.855 (tp 298, fp 60, fn 41)
+   per-cue precision (share of lexicon matches annotated as speculation cues), cues with >= 30 matches:
+      ?                      n=  238 precision 0.00
+      may                    n=   70 precision 0.99
+      likely                 n=   41 precision 0.88
+      possible               n=   41 precision 0.61
+      might                  n=   40 precision 1.00
+      could                  n=   36 precision 0.78

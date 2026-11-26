@@ -1,0 +1,9 @@
+AUROC difference (Bio_ClinicalBERT mean of 3 seeds minus TF-IDF LR) with patient-cluster bootstrap 95% CI (1000 reps). Point AUROCs in brackets: [LM, TF-IDF].
+pneumonia     set A: diff +0.0274 [+0.0154, +0.0383]   [0.8035, 0.7761]
+pneumonia     set B: diff +0.0273 [+0.0162, +0.0383]   [0.8034, 0.7761]
+effusion      set A: diff +0.0141 [-0.0038, +0.0306]   [0.8095, 0.7954]
+effusion      set B: diff +0.0063 [-0.0104, +0.0226]   [0.8017, 0.7954]
+pneumothorax  set A: diff +0.0391 [+0.0123, +0.0668]   [0.8497, 0.8105]
+pneumothorax  set B: diff +0.0453 [+0.0193, +0.0734]   [0.8558, 0.8105]
+edema         set A: diff +0.0090 [+0.0010, +0.0172]   [0.8296, 0.8206]
+edema         set B: diff +0.0077 [-0.0005, +0.0160]   [0.8283, 0.8206]

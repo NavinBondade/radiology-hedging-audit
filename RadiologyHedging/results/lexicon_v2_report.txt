@@ -1,0 +1,25 @@
+RQ1 under lexicon v2 (indication removed, clause-scoped cues) vs v1 (confirmation rate; n in brackets; one random report per admission)
+
+pneumonia: v1==v2 on 0.897 of all reports
+   negated          v1 0.060 [5999]   v2 0.061 [5279]
+   affirmed         v1 0.273 [10128]   v2 0.264 [10468]
+   hedged-probable  v1 0.274 [1228]   v2 0.313 [817]
+   hedged-possible  v1 0.209 [2282]   v2 0.225 [1261]
+
+effusion: v1==v2 on 0.869 of all reports
+   negated          v1 0.016 [11245]   v2 0.016 [7765]
+   affirmed         v1 0.144 [12396]   v2 0.131 [13234]
+   hedged-probable  v1 0.093 [1511]   v2 0.082 [998]
+   hedged-possible  v1 0.070 [1300]   v2 0.053 [824]
+
+pneumothorax: v1==v2 on 0.875 of all reports
+   negated          v1 0.010 [15778]   v2 0.013 [12497]
+   affirmed         v1 0.127 [3701]   v2 0.102 [3894]
+   hedged-probable  v1 0.080 [75]   v2 0.136 [66]
+   hedged-possible  v1 0.049 [245]   v2 0.065 [123]
+
+edema: v1==v2 on 0.938 of all reports
+   negated          v1 0.188 [4074]   v2 0.194 [3176]
+   affirmed         v1 0.530 [8510]   v2 0.526 [8891]
+   hedged-probable  v1 0.414 [1092]   v2 0.396 [800]
+   hedged-possible  v1 0.381 [970]   v2 0.288 [466]

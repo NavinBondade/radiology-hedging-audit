@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "What Do Radiologists' Hedges Mean, and Do Clinical Language Models Know?"
+type: software
+authors:
+  - family-names: "Bondade"
+    given-names: "Navin"
+date-released: "2026-11-26"
+license: MIT
+repository-code: "https://github.com/NavinBondade/radiology-hedging-audit"
